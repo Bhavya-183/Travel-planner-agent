@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}AI Planning Dashboard — TravelMind AI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="section-kicker" style="color:#99f6e4;">Live Execution Telemetry</div>
+    <h1>AI Agent Command Center</h1>
+    <p>Monitor real backend status transitions across all five autonomous Python agents as they plan, compute, and validate your trip.</p>
+  </div>
+</section>
+
+{% include "_trip_context_bar.html" %}
+
+<section class="section-pad">
+  <div class="container">
+    <div class="alert-banner info" id="liveExecutionBanner" style="display:none;"></div>
+    <div class="alert-banner" id="planModeBanner" style="display:none;"></div>
+
+    <div class="agents-grid" id="agentsCommandGrid">
+      <!-- Agent 1: Destination -->
+      <article class="agent-card" data-agent="destination" data-status="waiting">
+        <div class="agent-top">
+          <div class="agent-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          </div>
+          <span class="status-badge status-waiting" data-agent-status>Waiting</span>
+        </div>
+        <h3 class="agent-name">Destination Agent</h3>
+        <p class="agent-resp">Matches interests and dates to ideal destinations &amp; sights.</p>
+        <div class="agent-preview" data-agent-preview>Awaiting active planning job.</div>
+        <div class="agent-timing" data-agent-timing>—</div>
+      </article>
+
+      <!-- Agent 2: Budget -->
+      <article class="agent-card" data-agent="budget" data-status="waiting">
+        <div class="agent-top">
+          <div class="agent-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <span class="status-badge status-waiting" data-agent-status>Waiting</span>
+        </div>
+        <h3 class="agent-name">Budget Agent</h3>
+        <p class="agent-resp">Computes category totals and savings strictly in Python.</p>
+        <div class="agent-preview" data-agent-preview>Awaiting active planning job.</div>
+        <div class="agent-timing" data-agent-timing>—</div>
+      </article>
+
+      <!-- Agent 3: Hotel -->
+      <article class="agent-card" data-agent="hotel" data-status="waiting">
+        <div class="agent-top">
+          <div class="agent-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 13v.01"/><path d="M9 17v.01"/></svg>
+          </div>
+          <span class="status-badge status-waiting" data-agent-status>Waiting</span>
+        </div>
+        <h3 class="agent-name">Hotel Agent</h3>
+        <p class="agent-resp">Recommends neighborhoods and transparent stay price estimates.</p>
+        <div class="agent-preview" data-agent-preview>Awaiting active planning job.</div>
+        <div class="agent-timing" data-agent-timing>—</div>
+      </article>
+
+      <!-- Agent 4: Itinerary -->
+      <article class="agent-card" data-agent="itinerary" data-status="waiting">
+        <div class="agent-top">
+          <div class="agent-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <span class="status-badge status-waiting" data-agent-status>Waiting</span>
+        </div>
+        <h3 class="agent-name">Itinerary Agent</h3>
+        <p class="agent-resp">Organizes balanced morning, afternoon, and evening schedules.</p>
+        <div class="agent-preview" data-agent-preview>Awaiting active planning job.</div>
+        <div class="agent-timing" data-agent-timing>—</div>
+      </article>
+
+      <!-- Agent 5: Coordinator -->
+      <article class="agent-card" data-agent="coordinator" data-status="waiting">
+        <div class="agent-top">
+          <div class="agent-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <span class="status-badge status-waiting" data-agent-status>Waiting</span>
+        </div>
+        <h3 class="agent-name">Coordinator Agent</h3>
+        <p class="agent-resp">Controls workflow, detects conflicts, and builds final plan JSON.</p>
+        <div class="agent-preview" data-agent-preview>Awaiting active planning job.</div>
+        <div class="agent-timing" data-agent-timing>—</div>
+      </article>
+    </div>
+
+    <div id="dashboardEmptyState" class="empty-state" style="display:none; margin-top:2rem;">
+      <h3>No Active Planning Session</h3>
+      <p style="color:var(--muted); max-width:52ch; margin:0 auto 1.2rem;">
+        Launch a new multi-agent travel request or open one of your saved journeys from My Travel Passport.
+      </p>
+      <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+        <a href="{{ url_for('plan_page') }}" class="btn btn-primary">Plan a Trip</a>
+        <a href="{{ url_for('passport_page') }}" class="btn btn-outline">Open Passport</a>
+      </div>
+    </div>
+
+    <div id="dashboardResultsPanel" style="display:none; margin-top:2rem;">
+      <div class="grid-2">
+        <div class="card">
+          <div class="section-kicker">Coordinator Synthesis</div>
+          <h2 style="font-size:1.45rem; margin-bottom:0.75rem;">Executive Journey Brief</h2>
+          <p id="dashExecSummary" style="font-size:0.96rem; color:var(--ink);"></p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:1.25rem;">
+            <a href="{{ url_for('destinations_page') }}" class="btn btn-primary btn-sm">Explore Destinations &amp; Stays</a>
+            <a href="{{ url_for('budget_page') }}" class="btn btn-navy btn-sm">Open Budget Dashboard</a>
+            <a href="{{ url_for('itinerary_page') }}" class="btn btn-outline btn-sm">View Full Timeline</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-kicker">Cross-Agent Validation</div>
+          <h2 style="font-size:1.45rem; margin-bottom:0.75rem;">Consistency &amp; Conflict Report</h2>
+          <div id="dashConflictsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

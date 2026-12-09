@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Plan Your Trip — TravelMind AI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="section-kicker" style="color:#99f6e4;">Step 1 · Traveler Brief</div>
+    <h1>Plan Your Personalized Journey</h1>
+    <p>Provide your travel parameters below. Our Coordinator Agent will dispatch your preferences across all specialist agents and validate every date and dollar.</p>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="grid-2" style="grid-template-columns: 1.35fr 0.65fr; align-items:start;">
+      <div class="planner-card">
+        <div class="planner-card-header">
+          <h2>Trip Preferences</h2>
+          <span class="duration-badge" data-duration-badge>5 Days / 4 Nights</span>
+        </div>
+
+        {% if is_demo_mode %}
+        <div class="alert-banner demo">
+          <div><strong>Demo Mode Active:</strong> <code>GEMINI_API_KEY</code> is not set in <code>.env</code>. Submitting will execute the real five-agent pipeline using clearly labelled sample data.</div>
+        </div>
+        {% endif %}
+
+        <div class="alert-banner error" data-form-error style="display:none;"></div>
+
+        <form id="fullPlanTripForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="planDest">Destination or Travel Preference *</label>
+              <input id="planDest" name="destination_preference" class="form-control" type="text" placeholder="e.g., Kyoto, Japan OR warm coastal town" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="planOrigin">Starting Location *</label>
+              <input id="planOrigin" name="starting_location" class="form-control" type="text" placeholder="e.g., New York, USA" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="planDep">Departure Date *</label>
+              <input id="planDep" name="departure_date" class="form-control" type="date" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="planRet">Return Date *</label>
+              <input id="planRet" name="return_date" class="form-control" type="date" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="planTravelers">Number of Travelers (1–20) *</label>
+              <input id="planTravelers" name="travelers" class="form-control" type="number" min="1" max="20" value="2" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="planBudget">Total Group Budget *</label>
+              <div class="input-with-prefix">
+                <select name="currency" class="form-control" aria-label="Currency">
+                  <option value="USD" selected>USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="INR">INR (₹)</option>
+                  <option value="JPY">JPY (¥)</option>
+                  <option value="AUD">AUD (A$)</option>
+                  <option value="CAD">CAD (C$)</option>
+                  <option value="SGD">SGD (S$)</option>
+                </select>
+                <input id="planBudget" name="budget" class="form-control" type="number" min="50" step="10" value="3000" required />
+              </div>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="planInterests">Travel Interests</label>
+              <input id="planInterests" name="interests" class="form-control" type="text" value="Culture & History, Local Cuisine, Nature & Scenic Walks" />
+              <div class="interest-chips">
+                <button type="button" class="chip-btn" data-interest="Culture & History">Culture &amp; History</button>
+                <button type="button" class="chip-btn" data-interest="Local Cuisine">Local Cuisine</button>
+                <button type="button" class="chip-btn" data-interest="Nature & Scenic Walks">Nature &amp; Scenic Walks</button>
+                <button type="button" class="chip-btn" data-interest="Beaches & Coast">Beaches &amp; Coast</button>
+                <button type="button" class="chip-btn" data-interest="Art & Museums">Art &amp; Museums</button>
+                <button type="button" class="chip-btn" data-interest="Adventure & Hiking">Adventure &amp; Hiking</button>
+                <button type="button" class="chip-btn" data-interest="Wellness & Relaxation">Wellness &amp; Relaxation</button>
+                <button type="button" class="chip-btn" data-interest="Photography">Photography</button>
+                <button type="button" class="chip-btn" data-interest="Family Friendly">Family Friendly</button>
+              </div>
+            </div>
+            <div class="form-group full" style="margin-top:0.4rem;">
+              <button type="submit" class="btn btn-primary" style="width:100%; padding:0.95rem; font-size:1rem;">
+                Generate My Journey
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <aside style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="card">
+          <div class="section-kicker">Orchestration Sequence</div>
+          <h3 style="font-size:1.25rem; margin-bottom:0.6rem;">What Happens Next</h3>
+          <ol style="margin:0; padding-left:1.2rem; font-size:0.9rem; color:var(--muted); display:flex; flex-direction:column; gap:0.55rem;">
+            <li><strong>Pydantic Input Validation</strong> verifies dates (up to 21 days), currency, and budget bounds.</li>
+            <li><strong>Destination Agent</strong> evaluates seasonal suitability and selects your primary destination.</li>
+            <li><strong>Budget, Hotel &amp; Itinerary Agents</strong> run in parallel via Python <code>ThreadPoolExecutor</code>.</li>
+            <li><strong>Coordinator Agent</strong> checks for hotel/budget/date conflicts and compiles your plan.</li>
+          </ol>
+        </div>
+
+        <div class="card" style="background:var(--navy); color:var(--ivory);">
+          <div class="section-kicker" style="color:#5eead4;">Data Integrity</div>
+          <h3 style="color:#fff; font-size:1.2rem; margin-bottom:0.5rem;">Honest Estimates Only</h3>
+          <p style="font-size:0.86rem; color:rgba(250,248,245,0.8); margin-bottom:0;">
+            Every expense sum is computed deterministically in Python—never guessed by an LLM. Hotel options never fabricate live room availability or guest review ratings.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

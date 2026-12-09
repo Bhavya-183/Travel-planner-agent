@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}My Travel Passport — TravelMind AI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="section-kicker" style="color:#99f6e4;">SQLite Persistence &amp; PDF Archive</div>
+    <h1>My Travel Passport</h1>
+    <p>Reopen your saved multi-agent travel plans, manage stored itineraries, and download polished ReportLab PDF travel reports.</p>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">Saved Journeys</div>
+        <h2 class="section-title">Your Trip Library</h2>
+      </div>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+        <input id="passportSearch" class="form-control" type="search" placeholder="Search destination, origin, or date..." style="min-width:250px; background:#fff;" />
+        <a href="{{ url_for('plan_page') }}" class="btn btn-primary">+ Plan New Trip</a>
+      </div>
+    </div>
+
+    <div class="grid-3" id="passportGrid"></div>
+
+    <div id="passportEmptyState" class="empty-state" style="display:none;">
+      <h3>Your Travel Passport Is Empty</h3>
+      <p style="color:var(--muted); max-width:50ch; margin:0 auto 1.2rem;">
+        Generate a personalized journey and click <strong>Save to Passport</strong> to archive it here with instant PDF downloads.
+      </p>
+      <a href="{{ url_for('plan_page') }}" class="btn btn-primary">Create Your First Journey</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

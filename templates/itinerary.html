@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Journey Itinerary — TravelMind AI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="section-kicker" style="color:#99f6e4;">Agent 4 · Day-Wise Curation</div>
+    <h1>Journey Timeline</h1>
+    <p>An unhurried, geographically grouped schedule organized into Morning, Afternoon, and Evening experiences.</p>
+  </div>
+</section>
+
+{% include "_trip_context_bar.html" %}
+
+<section class="section-pad">
+  <div class="container">
+    <div id="itineraryEmptyState" class="empty-state" style="display:none;">
+      <h3>No Itinerary Loaded</h3>
+      <p style="color:var(--muted); max-width:50ch; margin:0 auto 1.2rem;">
+        Plan a new trip or open a saved journey from My Travel Passport to inspect your day-by-day timeline.
+      </p>
+      <a href="{{ url_for('plan_page') }}" class="btn btn-primary">Plan a Journey</a>
+    </div>
+
+    <div id="itineraryContent" style="display:none;">
+      <div class="alert-banner info" id="itineraryPacingSummary" style="font-weight:500;"></div>
+
+      <div class="day-pills" id="itineraryDayPills"></div>
+
+      <div class="timeline-list" id="itineraryTimeline"></div>
+
+      <div class="card" style="margin-top:2rem; background:var(--ivory-deep);">
+        <div class="section-kicker">Practical Guidance</div>
+        <h3 style="font-size:1.25rem; margin-bottom:0.65rem;">General Trip Preparation Tips</h3>
+        <ul id="itineraryGeneralTips" style="margin:0; padding-left:1.25rem; font-size:0.92rem;"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

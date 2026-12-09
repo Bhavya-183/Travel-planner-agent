@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Destination Results — TravelMind AI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="section-kicker" style="color:#99f6e4;">Agents 1 &amp; 3 · Discovery &amp; Stays</div>
+    <h1>Destination Discovery &amp; Stays</h1>
+    <p>Explore curated destination matches, signature sights, seasonal considerations, and transparent accommodation tiers.</p>
+  </div>
+</section>
+
+{% include "_trip_context_bar.html" %}
+
+<section class="section-pad">
+  <div class="container">
+    <div id="destinationsEmptyState" class="empty-state" style="display:none;">
+      <h3>No Destination Results Loaded</h3>
+      <p style="color:var(--muted); max-width:50ch; margin:0 auto 1.2rem;">
+        Generate a travel plan or open a saved trip from My Travel Passport to inspect recommended destinations and hotels.
+      </p>
+      <a href="{{ url_for('plan_page') }}" class="btn btn-primary">Plan a Journey</a>
+    </div>
+
+    <div id="destinationsContent" style="display:none;">
+      <div class="alert-banner info" id="seasonalNotesBox" style="display:none;"></div>
+
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Destination Agent Output</div>
+          <h2 class="section-title">Destination Discovery Gallery</h2>
+        </div>
+        <a href="{{ url_for('budget_page') }}" class="btn btn-outline btn-sm">Inspect Budget Breakdown →</a>
+      </div>
+
+      <div class="grid-3" id="destinationsGallery"></div>
+
+      <div style="margin-top:3.5rem;">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Hotel Agent Output</div>
+            <h2 class="section-title">Recommended Accommodation Profiles</h2>
+          </div>
+          <a href="{{ url_for('itinerary_page') }}" class="btn btn-outline btn-sm">View Day-Wise Itinerary →</a>
+        </div>
+
+        <div class="alert-banner demo" id="hotelDisclaimerBanner"></div>
+        <div class="grid-3" id="hotelsGallery"></div>
+
+        <div class="card" style="margin-top:1.4rem; background:var(--ivory-deep);">
+          <strong>Booking Strategy Guidance:</strong>
+          <span id="hotelBookingGuidance" style="color:var(--ink);"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

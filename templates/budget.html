@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Budget Dashboard — TravelMind AI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="section-kicker" style="color:#99f6e4;">Agent 2 · Deterministic Python Arithmetic</div>
+    <h1>Smart Budget Intelligence</h1>
+    <p>Category-wise cost analysis, budget vs. estimate comparison charts, transparent unit formulas, and savings opportunities.</p>
+  </div>
+</section>
+
+{% include "_trip_context_bar.html" %}
+
+<section class="section-pad">
+  <div class="container">
+    <div id="budgetEmptyState" class="empty-state" style="display:none;">
+      <h3>No Budget Data Loaded</h3>
+      <p style="color:var(--muted); max-width:50ch; margin:0 auto 1.2rem;">
+        Run the multi-agent planner or open a saved trip from My Travel Passport to inspect interactive budget charts.
+      </p>
+      <a href="{{ url_for('plan_page') }}" class="btn btn-primary">Plan a Journey</a>
+    </div>
+
+    <div id="budgetContent" style="display:none;">
+      <div class="grid-4" id="budgetKpiRow" style="margin-bottom:1.8rem;"></div>
+
+      <div class="grid-2" style="margin-bottom:1.8rem;">
+        <div class="card">
+          <div class="section-kicker">Interactive Expense Share</div>
+          <h2 style="font-size:1.4rem; margin-bottom:1rem;">Category Breakdown</h2>
+          <div class="chart-stage">
+            <div id="budgetDonutSvgHost"></div>
+            <div class="chart-legend" id="budgetDonutLegend"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-kicker">Ceiling vs. Projection</div>
+          <h2 style="font-size:1.4rem; margin-bottom:1rem;">Budget Comparison Chart</h2>
+          <div id="budgetComparisonBars"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.8rem; overflow-x:auto;">
+        <div class="section-kicker">Formula Transparency</div>
+        <h2 style="font-size:1.4rem; margin-bottom:0.85rem;">Python Calculation Ledger</h2>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Expense Category</th>
+              <th>Deterministic Python Formula</th>
+              <th>Share</th>
+              <th style="text-align:right;">Computed Total</th>
+            </tr>
+          </thead>
+          <tbody id="budgetTableBody"></tbody>
+        </table>
+        <p id="budgetAssumptionsNote" style="font-size:0.84rem; color:var(--muted); margin:0.9rem 0 0;"></p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="section-kicker">Optimization</div>
+          <h3 style="font-size:1.25rem; margin-bottom:0.7rem;">Money-Saving Recommendations</h3>
+          <ul id="budgetSavingsList" style="margin:0; padding-left:1.2rem; font-size:0.92rem;"></ul>
+        </div>
+        <div class="card">
+          <div class="section-kicker">Smart Swaps</div>
+          <h3 style="font-size:1.25rem; margin-bottom:0.7rem;">Budget-Friendly Alternatives</h3>
+          <ul id="budgetAlternativesList" style="margin:0; padding-left:1.2rem; font-size:0.92rem;"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}About Five-Agent Architecture — TravelMind AI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="section-kicker" style="color:#99f6e4;">System Design &amp; Engineering</div>
+    <h1>Inside TravelMind AI</h1>
+    <p>A modular, framework-free multi-agent Python architecture combining Google Gemini structured intelligence with deterministic engineering.</p>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="card" style="margin-bottom:2rem; padding:1.8rem;">
+      <div class="section-kicker">Workflow Topology</div>
+      <h2 style="font-size:1.6rem; margin-bottom:1rem;">Five-Agent Coordination Pipeline</h2>
+      <p style="color:var(--muted); max-width:74ch;">
+        Built purely with clean Python classes, Pydantic v2 validation, and <code>ThreadPoolExecutor</code>—without heavy external agent frameworks like LangChain or CrewAI.
+      </p>
+
+      <!-- Clean Architectural SVG Diagram -->
+      <div style="overflow-x:auto; margin-top:1.2rem;">
+        <svg viewBox="0 0 920 260" style="min-width:700px; width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="920" height="260" rx="16" fill="#FAF8F5" stroke="#E2DCD0"/>
+          <!-- User -->
+          <rect x="24" y="95" width="130" height="70" rx="12" fill="#0B132B"/>
+          <text x="89" y="126" text-anchor="middle" fill="#5EEAD4" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">USER INPUT</text>
+          <text x="89" y="144" text-anchor="middle" fill="#FFFFFF" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Flask + Pydantic</text>
+
+          <line x1="154" y1="130" x2="198" y2="130" stroke="#0D9488" stroke-width="2.5"/>
+
+          <!-- Coordinator -->
+          <rect x="198" y="85" width="160" height="90" rx="12" fill="#0D9488"/>
+          <text x="278" y="118" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">AGENT 5</text>
+          <text x="278" y="136" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" font-family="Playfair Display, serif">Coordinator Agent</text>
+          <text x="278" y="156" text-anchor="middle" fill="#CCFBF1" font-size="10" font-family="Plus Jakarta Sans, sans-serif">Control &amp; Reconciliation</text>
+
+          <line x1="358" y1="130" x2="404" y2="130" stroke="#0D9488" stroke-width="2.5"/>
+
+          <!-- Destination -->
+          <rect x="404" y="95" width="150" height="70" rx="12" fill="#1C2541"/>
+          <text x="479" y="124" text-anchor="middle" fill="#5EEAD4" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">STEP 1 · AGENT 1</text>
+          <text x="479" y="143" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Destination Agent</text>
+
+          <!-- Parallel Fanout -->
+          <path d="M554 130 L595 130 M595 48 L595 212 M595 48 L628 48 M595 130 L628 130 M595 212 L628 212" stroke="#E76F51" stroke-width="2.2" fill="none"/>
+
+          <!-- Budget -->
+          <rect x="628" y="16" width="165" height="62" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+          <text x="710" y="42" text-anchor="middle" fill="#0D9488" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">PARALLEL · AGENT 2</text>
+          <text x="710" y="60" text-anchor="middle" fill="#0B132B" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Budget Agent (Python)</text>
+
+          <!-- Hotel -->
+          <rect x="628" y="99" width="165" height="62" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+          <text x="710" y="125" text-anchor="middle" fill="#0D9488" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">PARALLEL · AGENT 3</text>
+          <text x="710" y="143" text-anchor="middle" fill="#0B132B" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Hotel Agent (Est.)</text>
+
+          <!-- Itinerary -->
+          <rect x="628" y="182" width="165" height="62" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+          <text x="710" y="208" text-anchor="middle" fill="#0D9488" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">PARALLEL · AGENT 4</text>
+          <text x="710" y="226" text-anchor="middle" fill="#0B132B" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Itinerary Agent</text>
+
+          <!-- Output -->
+          <path d="M793 48 L820 48 L820 212 L793 212 M793 130 L842 130" stroke="#0B132B" stroke-width="2" fill="none"/>
+          <rect x="842" y="88" width="60" height="84" rx="10" fill="#E76F51"/>
+          <text x="872" y="126" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">PLAN</text>
+          <text x="872" y="143" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">SQLite</text>
+          <text x="872" y="158" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">+ PDF</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:2rem;">
+      <div class="card">
+        <div class="section-kicker">Agent 1 · Destination</div>
+        <h3 style="font-size:1.22rem;">Destination Agent</h3>
+        <p style="font-size:0.9rem; color:var(--muted); margin-bottom:0;">Evaluates user interests, travel window, and origin to propose ranked destinations, top attractions, and honest seasonal notes.</p>
+      </div>
+      <div class="card">
+        <div class="section-kicker">Agent 2 · Budget</div>
+        <h3 style="font-size:1.22rem;">Budget Agent</h3>
+        <p style="font-size:0.9rem; color:var(--muted); margin-bottom:0;">Requests structured unit rates only, then performs every multiplication, percentage share, and remaining-budget delta purely in Python.</p>
+      </div>
+      <div class="card">
+        <div class="section-kicker">Agent 3 · Hotel</div>
+        <h3 style="font-size:1.22rem;">Hotel Agent</h3>
+        <p style="font-size:0.9rem; color:var(--muted); margin-bottom:0;">Curates neighborhood stay tiers matched to party size and budget, strictly forbidding fabricated ratings or fake real-time availability.</p>
+      </div>
+      <div class="card">
+        <div class="section-kicker">Agent 4 · Itinerary</div>
+        <h3 style="font-size:1.22rem;">Itinerary Agent</h3>
+        <p style="font-size:0.9rem; color:var(--muted); margin-bottom:0;">Organizes geographically clustered Morning, Afternoon, and Evening plans with local dining ideas and pacing buffers across exact ISO dates.</p>
+      </div>
+      <div class="card">
+        <div class="section-kicker">Agent 5 · Coordinator</div>
+        <h3 style="font-size:1.22rem;">Coordinator Agent</h3>
+        <p style="font-size:0.9rem; color:var(--muted); margin-bottom:0;">Dispatches agents concurrently, catches per-agent errors transparently, flags budget/lodging conflicts, and produces the unified JSON plan.</p>
+      </div>
+      <div class="card">
+        <div class="section-kicker">Persistence &amp; Export</div>
+        <h3 style="font-size:1.22rem;">SQLite + ReportLab PDF</h3>
+        <p style="font-size:0.9rem; color:var(--muted); margin-bottom:0;">Saves complete trip dossiers into SQLite via SQLAlchemy and renders clean multi-page branded PDF reports with ReportLab.</p>
+      </div>
+    </div>
+
+    <div class="card" style="background:var(--navy); color:var(--ivory);">
+      <h2 style="color:#fff; font-size:1.45rem;">Technology Stack Summary</h2>
+      <div class="grid-4" style="margin-top:1rem;">
+        <div><strong style="color:#5eead4;">Frontend</strong><div style="font-size:0.86rem; opacity:0.85;">HTML5, CSS3, Responsive Grid, Vanilla JS, Custom SVG Charts</div></div>
+        <div><strong style="color:#5eead4;">Backend &amp; Agents</strong><div style="font-size:0.86rem; opacity:0.85;">Python 3.11, Flask 3, ThreadPoolExecutor, Pydantic v2</div></div>
+        <div><strong style="color:#5eead4;">AI Integration</strong><div style="font-size:0.86rem; opacity:0.85;">Google Gemini API via google-genai SDK + JSON Schema</div></div>
+        <div><strong style="color:#5eead4;">Storage &amp; PDF</strong><div style="font-size:0.86rem; opacity:0.85;">SQLite, SQLAlchemy 2.0, ReportLab PDF Generator</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

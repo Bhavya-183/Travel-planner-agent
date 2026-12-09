@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}TravelMind AI — Five Intelligent Agents. One Perfect Journey.{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-eyebrow">Multi-Agent Travel Intelligence</div>
+      <h1 class="hero-title">
+        Five Intelligent Agents.<br /><span>One Perfect Journey.</span>
+      </h1>
+      <p class="hero-lead">
+        TravelMind AI orchestrates five specialized Python &amp; Google Gemini agents—Destination, Budget, Hotel, Itinerary, and Coordinator—to craft verified, cohesive itineraries with deterministic Python cost intelligence and printable PDF travel dossiers.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.8rem;">
+        <a href="{{ url_for('plan_page') }}" class="btn btn-primary">Open Full Planner</a>
+        <a href="{{ url_for('passport_page') }}" class="btn btn-outline" style="background:rgba(255,255,255,0.08); color:#fff; border-color:rgba(255,255,255,0.28);">My Travel Passport</a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">5 Agents</div>
+          <div class="hero-stat-label">Independent Python specialists working in harmony</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">100% Math</div>
+          <div class="hero-stat-label">Deterministic Python expense totals &amp; conflict checks</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">PDF Ready</div>
+          <div class="hero-stat-label">Downloadable editorial ReportLab travel dossier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="planner-card">
+      <div class="planner-card-header">
+        <h2>Journey Search Experience</h2>
+        <span class="duration-badge" data-duration-badge>5 Days / 4 Nights</span>
+      </div>
+
+      {% if is_demo_mode %}
+      <div class="alert-banner demo" style="padding:0.65rem 0.85rem; margin-bottom:0.9rem; font-size:0.82rem;">
+        <div><strong>Demo Mode Active:</strong> No <code>GEMINI_API_KEY</code> detected in <code>.env</code>. Plans will use clearly labelled sample data.</div>
+      </div>
+      {% endif %}
+
+      <div class="alert-banner error" data-form-error style="display:none; padding:0.7rem 0.9rem; margin-bottom:0.85rem;"></div>
+
+      <form id="heroTripForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="heroDest">Destination or Travel Preference</label>
+            <input id="heroDest" name="destination_preference" class="form-control" type="text" placeholder="e.g., Kyoto, Japan or coastal food escape" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="heroOrigin">Starting Location</label>
+            <input id="heroOrigin" name="starting_location" class="form-control" type="text" placeholder="e.g., Chicago, USA" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="heroDep">Departure Date</label>
+            <input id="heroDep" name="departure_date" class="form-control" type="date" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="heroRet">Return Date</label>
+            <input id="heroRet" name="return_date" class="form-control" type="date" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="heroTravelers">Travelers</label>
+            <input id="heroTravelers" name="travelers" class="form-control" type="number" min="1" max="20" value="2" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="heroBudget">Total Budget</label>
+            <div class="input-with-prefix">
+              <select name="currency" class="form-control" aria-label="Currency">
+                <option value="USD" selected>USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="INR">INR</option>
+                <option value="JPY">JPY</option>
+                <option value="AUD">AUD</option>
+                <option value="CAD">CAD</option>
+                <option value="SGD">SGD</option>
+              </select>
+              <input id="heroBudget" name="budget" class="form-control" type="number" min="50" step="10" value="2800" required />
+            </div>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="heroInterests">Travel Interests</label>
+            <input id="heroInterests" name="interests" class="form-control" type="text" value="Culture & History, Local Cuisine" placeholder="Comma-separated or tap chips below" />
+            <div class="interest-chips">
+              <button type="button" class="chip-btn" data-interest="Culture & History">Culture &amp; History</button>
+              <button type="button" class="chip-btn" data-interest="Local Cuisine">Local Cuisine</button>
+              <button type="button" class="chip-btn" data-interest="Nature & Scenic Walks">Nature</button>
+              <button type="button" class="chip-btn" data-interest="Beaches & Coast">Beaches</button>
+              <button type="button" class="chip-btn" data-interest="Art & Museums">Art &amp; Museums</button>
+              <button type="button" class="chip-btn" data-interest="Photography">Photography</button>
+            </div>
+          </div>
+          <div class="form-group full" style="margin-top:0.25rem;">
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:0.9rem;">
+              Generate My Journey
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">Architecture Highlights</div>
+        <h2 class="section-title">How Five Specialist Agents Collaborate</h2>
+      </div>
+      <a href="{{ url_for('about_page') }}" class="btn btn-outline btn-sm">Explore System Architecture</a>
+    </div>
+
+    <div class="grid-3">
+      <div class="card card-hover">
+        <div class="section-kicker">01 · Destination &amp; Stays</div>
+        <h3 style="font-size:1.25rem;">Curated Discovery Without Hallucinated Availability</h3>
+        <p style="font-size:0.92rem; color:var(--muted); margin-bottom:0;">
+          The Destination Agent matches your dates and interests to curated places, while the Hotel Agent proposes neighborhoods and clearly labelled seasonal estimate tiers without inventing fake guest ratings.
+        </p>
+      </div>
+      <div class="card card-hover">
+        <div class="section-kicker">02 · Smart Budget Intelligence</div>
+        <h3 style="font-size:1.25rem;">Verified Python Arithmetic &amp; Conflict Checks</h3>
+        <p style="font-size:0.92rem; color:var(--muted); margin-bottom:0;">
+          AI provides unit rate assumptions, and our Python engine calculates every category total, surplus/overage, per-person average, and hotel-vs-budget alignment deterministically.
+        </p>
+      </div>
+      <div class="card card-hover">
+        <div class="section-kicker">03 · Timeline &amp; Passport</div>
+        <h3 style="font-size:1.25rem;">Unhurried Day Plans, Saved &amp; Exportable</h3>
+        <p style="font-size:0.92rem; color:var(--muted); margin-bottom:0;">
+          The Itinerary Agent groups sights geographically into Morning, Afternoon, and Evening slots. Persist plans in SQLite Travel Passport and export a styled ReportLab PDF anytime.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" style="background:var(--ivory-deep); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">Instant Inspiration Presets</div>
+        <h2 class="section-title">Click a Route to Pre-Fill Your Search</h2>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <button type="button" class="card card-hover" style="text-align:left; cursor:pointer;"
+        data-preset='{"destination_preference":"Kyoto, Japan","starting_location":"San Francisco, USA","travelers":2,"budget":3600,"currency":"USD","interests":"Culture & History, Local Cuisine, Photography"}'>
+        <span class="tag-item" style="background:var(--turquoise-tint); border-color:transparent; color:#0b6b62;">Heritage &amp; Culinary</span>
+        <h3 style="margin:0.65rem 0 0.35rem; font-size:1.3rem;">Kyoto Cultural Slow-Travel</h3>
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:0;">Shrines, bamboo trails, market alleys, and evening canal strolls from San Francisco.</p>
+      </button>
+
+      <button type="button" class="card card-hover" style="text-align:left; cursor:pointer;"
+        data-preset='{"destination_preference":"Lisbon, Portugal","starting_location":"London, UK","travelers":2,"budget":1900,"currency":"EUR","interests":"Beaches & Coast, Local Cuisine, Culture & History"}'>
+        <span class="tag-item" style="background:var(--coral-tint); border-color:transparent; color:#9a3412;">Coastal &amp; Seafood</span>
+        <h3 style="margin:0.65rem 0 0.35rem; font-size:1.3rem;">Lisbon &amp; Tagus Sunsets</h3>
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:0;">Sunlit limestone overlooks, coastal trams, and Sintra palaces with balanced EUR budgeting.</p>
+      </button>
+
+      <button type="button" class="card card-hover" style="text-align:left; cursor:pointer;"
+        data-preset='{"destination_preference":"Interlaken & Lauterbrunnen, Switzerland","starting_location":"Munich, Germany","travelers":3,"budget":3200,"currency":"EUR","interests":"Nature & Scenic Walks, Photography"}'>
+        <span class="tag-item">Alpine Lakes</span>
+        <h3 style="margin:0.65rem 0 0.35rem; font-size:1.3rem;">Bernese Oberland Valley</h3>
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:0;">Glacial lakes, valley waterfalls, and mountain railways paced cleanly for 3 travelers.</p>
+      </button>
+    </div>
+  </div>
+</section>
+{% endblock %}
